@@ -1,3 +1,26 @@
+## NSec on .NET Core
+
+```c#
+// using System.IO;
+// using System.Text;
+// using NSec.Cryptography;
+
+var algorithm = SignatureAlgorithm.Ed25519;
+using (var key = Key.Create(algorithm, new KeyCreationParameters {ExportPolicy = KeyExportPolicies.AllowPlaintextExport})) {
+  File.WriteAllText(
+    "/tmp/PeykOn-keys/peykon.key.txt",
+    Convert.ToBase64String(key.Export(KeyBlobFormat.RawPrivateKey))
+  );
+
+  File.WriteAllText(
+    "/PeykOn-keys/peykon.pub.txt",
+    Convert.ToBase64String(key.Export(KeyBlobFormat.RawPublicKey))
+  );
+}
+```
+
+## GPG CLI
+
 Using GPG v2.1+
 
 ```sh
