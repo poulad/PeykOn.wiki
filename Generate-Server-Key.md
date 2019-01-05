@@ -16,6 +16,8 @@ pub   ed25519 2019-01-05 [SC]
 uid                      Poulad (PeykOn) <poulad@example.org>
 ```
 
+Key passphrase is: `passphrase`
+
 ```sh
 gpg --export-secret-keys --armor E9B25A373CC57750F3A9F5C42D643409E02CD1C8 > peykon.key.pem
 ```
